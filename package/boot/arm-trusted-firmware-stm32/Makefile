@@ -7,13 +7,13 @@
 
 include $(TOPDIR)/rules.mk
 
-PKG_VERSION:=2.10-stm32mp-r3
+PKG_VERSION:=2.14-stm32mp-r1
 PKG_RELEASE:=1
 
 PKG_SOURCE_PROTO:=git
 PKG_SOURCE_URL:=https://github.com/STMicroelectronics/arm-trusted-firmware.git
 PKG_SOURCE_VERSION:=v$(PKG_VERSION)
-PKG_MIRROR_HASH:=fbc046ab179666cd1a66226b0bc2fe38380f1190080fae8c8a13ca9ea0003583
+PKG_MIRROR_HASH:=b19426e112b2e72dc6578f9c8f6ad3b7e3c4a1e183cd9bf01a84bea3d394757a
 
 PKG_MAINTAINER:=Thomas Richard <thomas.richard@bootlin.com>
 
@@ -96,16 +96,6 @@ TFA_MAKE_FLAGS += \
 		TARGET_BOARD="" \
 		$(MAKE_ARGS) \
 		all fip
-
-override define Build/Compile/Trusted-Firmware-A
-	+$(MAKE) $(PKG_JOBS) -C $(PKG_BUILD_DIR) \
-		CROSS_COMPILE=$(TARGET_CROSS) \
-		OPENSSL_DIR=$(STAGING_DIR_HOST) \
-		$(if $(DTC),DTC="$(DTC)") \
-		PLAT=$(PLAT) \
-		BUILD_STRING="OpenWrt $(PKG_VERSION_PREFIX)$(PKG_VERSION)-$(PKG_RELEASE) ($(VARIANT))" \
-		$(TFA_MAKE_FLAGS)
-endef
 
 define Package/trusted-firmware-a/install
 	$(INSTALL_DIR) $(STAGING_DIR_IMAGE)
