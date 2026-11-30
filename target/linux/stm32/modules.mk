@@ -123,16 +123,17 @@ endef
 $(eval $(call KernelPackage,nvmem-stm32-tamp))
 
 
-define KernelPackage/pcie-stm32
+define KernelPackage/pcie-stm32-host
   SUBMENU:=$(OTHER_MENU)
   TITLE:=STMicroelectronics PCIe Controller Host Mode for STM32 MP25
   DEPENDS:=@PCI_SUPPORT @TARGET_stm32_stm32mp2
-  KCONFIG:=CONFIG_PCIE_STM32
+  KCONFIG:=CONFIG_PCIE_STM32_HOST \
+	   CONFIG_PCIE_DW_DEBUGFS=n
   FILES:=$(LINUX_DIR)/drivers/pci/controller/dwc/pcie-stm32.ko
   AUTOLOAD:=$(call AutoProbe,pcie-stm32)
 endef
 
-$(eval $(call KernelPackage,pcie-stm32))
+$(eval $(call KernelPackage,pcie-stm32-host))
 
 
 define KernelPackage/phy-stm32-usbphyc
