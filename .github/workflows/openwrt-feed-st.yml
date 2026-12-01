@@ -3,7 +3,7 @@ jobs:
   build-all:
     runs-on: self-hosted
     env:
-      OPENWRT_VERSION: d6a91d867bb24c4fc99200743d186b39fde246ac
+      OPENWRT_VERSION: 83fbea0d3a05d2d5eed840e4a34a8e543e7a0e2e
       REF: "${{ github.ref_type == 'tag' && github.ref_name || 'latest' }}"
       B2: "${{ secrets.B2_KEY_ID != '' && 'store' }}"
       NPROC: 32
