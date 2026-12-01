@@ -17,7 +17,7 @@ Change-Id: I6f9f5eb8aa31f7321812f4ec38c9f6134e744b97
 
 --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
 +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-@@ -7871,8 +7871,11 @@ int stmmac_suspend(struct device *dev)
+@@ -7875,8 +7875,11 @@ int stmmac_suspend(struct device *dev)
  	struct stmmac_priv *priv = netdev_priv(ndev);
  	u32 chan;
  
@@ -30,7 +30,7 @@ Change-Id: I6f9f5eb8aa31f7321812f4ec38c9f6134e744b97
  
  	mutex_lock(&priv->lock);
  
-@@ -7977,8 +7980,11 @@ int stmmac_resume(struct device *dev)
+@@ -7981,8 +7984,11 @@ int stmmac_resume(struct device *dev)
  			return ret;
  	}
  

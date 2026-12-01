@@ -99,8 +99,8 @@ Reviewed-by: Philippe CORNU <philippe.cornu@foss.st.com>
  	/* Apply request controls if any */
  	hantro_start_prepare_run(ctx);
  
-@@ -165,7 +167,6 @@ int hantro_g1_mpeg2_dec_run(struct hantr
- 			      V4L2_CID_STATELESS_MPEG2_PICTURE);
+@@ -170,7 +172,6 @@ int hantro_g1_mpeg2_dec_run(struct hantr
+ 		return -EINVAL;
  
  	reg = G1_REG_DEC_AXI_RD_ID(0) |
 -	      G1_REG_DEC_TIMEOUT_E(1) |

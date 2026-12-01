@@ -80,7 +80,7 @@ ACI: CIBUILD <MDG-smet-aci-builds@list.st.com>
   * __free_dma_rx_desc_resources - free RX dma desc resources (per queue)
   * @priv: private structure
   * @dma_conf: structure to take the dma data
-@@ -7939,6 +7937,68 @@ static void stmmac_reset_rx_queue(struct
+@@ -7943,6 +7941,68 @@ static void stmmac_reset_rx_queue(struct
  	rx_q->dirty_rx = 0;
  }
  
@@ -149,7 +149,7 @@ ACI: CIBUILD <MDG-smet-aci-builds@list.st.com>
  static void stmmac_reset_tx_queue(struct stmmac_priv *priv, u32 queue)
  {
  	struct stmmac_tx_queue *tx_q = &priv->dma_conf.tx_queue[queue];
-@@ -8027,17 +8087,19 @@ int stmmac_resume(struct device *dev)
+@@ -8031,17 +8091,19 @@ int stmmac_resume(struct device *dev)
  
  	mutex_lock(&priv->lock);
  
@@ -175,7 +175,7 @@ ACI: CIBUILD <MDG-smet-aci-builds@list.st.com>
  	}
  
  	stmmac_init_timestamping(priv);
-@@ -8067,6 +8129,11 @@ int stmmac_resume(struct device *dev)
+@@ -8071,6 +8133,11 @@ int stmmac_resume(struct device *dev)
  	netif_device_attach(ndev);
  
  	return 0;

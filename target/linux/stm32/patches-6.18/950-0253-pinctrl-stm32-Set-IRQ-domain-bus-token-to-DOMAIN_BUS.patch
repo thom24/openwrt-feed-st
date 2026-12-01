@@ -94,7 +94,7 @@ ACI: CITOOLS <MDG-smet-aci-reviews@list.st.com>
  	.translate	= stm32_gpio_domain_translate,
  	.alloc		= stm32_gpio_domain_alloc,
  	.free		= stm32_gpio_domain_free,
-@@ -1897,6 +1885,8 @@ static struct irq_domain *stm32_pctrl_ge
+@@ -1901,6 +1889,8 @@ static struct irq_domain *stm32_pctrl_ge
  				irq_domain_free_fwnode(fwnode);
  				return ERR_PTR(ret);
  			}
@@ -103,7 +103,7 @@ ACI: CITOOLS <MDG-smet-aci-reviews@list.st.com>
  		}
  
  		pctl->has_irq_extended = true;
-@@ -1930,6 +1920,8 @@ static struct irq_domain *stm32_pctrl_ge
+@@ -1934,6 +1924,8 @@ static struct irq_domain *stm32_pctrl_ge
  		return ERR_PTR(ret);
  	}
  

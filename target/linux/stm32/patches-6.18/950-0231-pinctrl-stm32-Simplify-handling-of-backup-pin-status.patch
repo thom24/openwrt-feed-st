@@ -103,7 +103,7 @@ Signed-off-by: Antonio Borneo <antonio.borneo@foss.st.com>
  }
  
  /* RIF functions */
-@@ -1798,7 +1789,7 @@ static int __maybe_unused stm32_pinctrl_
+@@ -1802,7 +1793,7 @@ static int __maybe_unused stm32_pinctrl_
  					struct stm32_pinctrl *pctl, u32 pin)
  {
  	const struct pin_desc *desc = pin_desc_get(pctl->pctl_dev, pin);
@@ -112,7 +112,7 @@ Signed-off-by: Antonio Borneo <antonio.borneo@foss.st.com>
  	struct pinctrl_gpio_range *range;
  	struct stm32_gpio_bank *bank;
  	bool pin_is_irq;
-@@ -1818,36 +1809,23 @@ static int __maybe_unused stm32_pinctrl_
+@@ -1822,36 +1813,23 @@ static int __maybe_unused stm32_pinctrl_
  
  	bank = gpiochip_get_data(range->gc);
  

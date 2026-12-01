@@ -87,7 +87,7 @@ Change-Id: I2c85234884d93f667d01ef5db7d352db9e0f133c
   * struct rproc_dump_segment - segment info from ELF header
   * @node:	list node related to the rproc segment list
   * @da:		device address of the segment
-@@ -325,6 +337,7 @@ struct rproc {
+@@ -327,6 +339,7 @@ struct rproc {
  	u16 elf_machine;
  	struct cdev cdev;
  	bool cdev_put_on_release;

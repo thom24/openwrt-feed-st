@@ -31,7 +31,7 @@ Reviewed-by: Antonio Maria BORNEO <antonio.borneo@foss.st.com>
 
 --- a/Makefile
 +++ b/Makefile
-@@ -1602,7 +1602,26 @@ dt_binding_check: dt_binding_schemas scr
+@@ -1603,7 +1603,26 @@ dt_binding_check: dt_binding_schemas scr
  	$(Q)$(MAKE) $(build)=Documentation/devicetree/bindings $@
  
  dt_binding_schemas:

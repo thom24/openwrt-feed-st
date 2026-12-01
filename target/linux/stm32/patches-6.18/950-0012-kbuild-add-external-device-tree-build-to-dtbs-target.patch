@@ -52,7 +52,7 @@ ACI: CIBUILD <MDG-smet-aci-builds@list.st.com>
 
 --- a/Makefile
 +++ b/Makefile
-@@ -1516,17 +1516,50 @@ ifneq ($(wildcard $(srctree)/arch/$(SRCA
+@@ -1517,17 +1517,50 @@ ifneq ($(wildcard $(srctree)/arch/$(SRCA
  dtstree := arch/$(SRCARCH)/boot/dts
  endif
  
