@@ -39,7 +39,7 @@ Reviewed-by: Arnaud POULIQUEN <arnaud.pouliquen@st.com>
 
 --- a/sound/soc/codecs/wm8994.c
 +++ b/sound/soc/codecs/wm8994.c
-@@ -4434,8 +4434,6 @@ static int wm8994_component_probe(struct
+@@ -4437,8 +4437,6 @@ static int wm8994_component_probe(struct
  		wm8994->lrclk_shared[1] = 0;
  	}
  
@@ -48,7 +48,7 @@ Reviewed-by: Arnaud POULIQUEN <arnaud.pouliquen@st.com>
  	/* Latch volume update bits */
  	for (i = 0; i < ARRAY_SIZE(wm8994_vu_bits); i++)
  		snd_soc_component_update_bits(component, wm8994_vu_bits[i].reg,
-@@ -4614,6 +4612,8 @@ static int wm8994_component_probe(struct
+@@ -4617,6 +4615,8 @@ static int wm8994_component_probe(struct
  		break;
  	}
  
@@ -57,7 +57,7 @@ Reviewed-by: Arnaud POULIQUEN <arnaud.pouliquen@st.com>
  	return 0;
  
  err_irq:
-@@ -4632,6 +4632,7 @@ err_irq:
+@@ -4635,6 +4635,7 @@ err_irq:
  	wm8994_free_irq(wm8994->wm8994, WM8994_IRQ_FIFOS_ERR, component);
  	wm8994_free_irq(wm8994->wm8994, WM8994_IRQ_TEMP_SHUT, component);
  	wm8994_free_irq(wm8994->wm8994, WM8994_IRQ_TEMP_WARN, component);

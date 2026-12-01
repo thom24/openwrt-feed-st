@@ -238,7 +238,7 @@ Change-Id: I23c4e676146289fe957970986a3ef6907740ba10
  	.translate	= stm32_gpio_domain_translate,
  	.alloc		= stm32_gpio_domain_alloc,
  	.free		= stm32_gpio_domain_free,
-@@ -1703,18 +1769,6 @@ static int stm32_gpiolib_register_bank(s
+@@ -1707,18 +1773,6 @@ static int stm32_gpiolib_register_bank(s
  	bank->rif_control = pctl->match_data->rif_control;
  	spin_lock_init(&bank->lock);
  
@@ -257,7 +257,7 @@ Change-Id: I23c4e676146289fe957970986a3ef6907740ba10
  	names = devm_kcalloc(dev, npins, sizeof(char *), GFP_KERNEL);
  	if (!names)
  		return -ENOMEM;
-@@ -1742,11 +1796,19 @@ static int stm32_gpiolib_register_bank(s
+@@ -1746,11 +1800,19 @@ static int stm32_gpiolib_register_bank(s
  	return 0;
  }
  
@@ -280,7 +280,7 @@ Change-Id: I23c4e676146289fe957970986a3ef6907740ba10
  
  	if (!of_property_present(np, "interrupt-parent"))
  		return NULL;
-@@ -1755,12 +1817,26 @@ static struct irq_domain *stm32_pctrl_ge
+@@ -1759,12 +1821,26 @@ static struct irq_domain *stm32_pctrl_ge
  	if (!parent)
  		return ERR_PTR(-ENXIO);
  
@@ -309,7 +309,7 @@ Change-Id: I23c4e676146289fe957970986a3ef6907740ba10
  	return domain;
  }
  
-@@ -1880,8 +1956,10 @@ int stm32_pctl_probe(struct platform_dev
+@@ -1884,8 +1960,10 @@ int stm32_pctl_probe(struct platform_dev
  
  	platform_set_drvdata(pdev, pctl);
  
@@ -321,7 +321,7 @@ Change-Id: I23c4e676146289fe957970986a3ef6907740ba10
  	if (IS_ERR(pctl->domain))
  		return PTR_ERR(pctl->domain);
  	if (!pctl->domain)
-@@ -1898,7 +1976,6 @@ int stm32_pctl_probe(struct platform_dev
+@@ -1902,7 +1980,6 @@ int stm32_pctl_probe(struct platform_dev
  
  	spin_lock_init(&pctl->irqmux_lock);
  

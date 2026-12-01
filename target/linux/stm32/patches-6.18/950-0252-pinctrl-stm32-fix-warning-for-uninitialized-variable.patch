@@ -22,7 +22,7 @@ Reviewed-by: Amelie DELAUNAY <amelie.delaunay@foss.st.com>
 
 --- a/drivers/pinctrl/stm32/pinctrl-stm32.c
 +++ b/drivers/pinctrl/stm32/pinctrl-stm32.c
-@@ -1860,6 +1860,7 @@ static struct irq_domain *stm32_pctrl_ge
+@@ -1864,6 +1864,7 @@ static struct irq_domain *stm32_pctrl_ge
  		 * Each entry has 3 values: <&phandle 0 0>
  		 */
  		i = DIV_ROUND_UP(i, 3 * STM32_GPIO_IRQ_LINE * sizeof(u32));

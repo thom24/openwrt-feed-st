@@ -75,7 +75,7 @@ Signed-off-by: Gatien Chevallier <gatien.chevallier@foss.st.com>
  	switch (param) {
  	case PIN_CONFIG_DRIVE_PUSH_PULL:
  		ret = stm32_pconf_set_driving(bank, offset, 0);
-@@ -2195,16 +2209,21 @@ static int __maybe_unused stm32_pinctrl_
+@@ -2199,16 +2213,21 @@ static int __maybe_unused stm32_pinctrl_
  	if (!range)
  		return 0;
  

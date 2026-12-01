@@ -39,7 +39,7 @@ Reviewed-by: Patrice CHOTARD <patrice.chotard@foss.st.com>
  	return extp && extp->MinorVersion >= '5' &&
  		(extp->SoftwareFeatures & poll_mask) == CFI_POLL_STATUS_REG;
  }
-@@ -448,6 +452,23 @@ static void fixup_quirks(struct mtd_info
+@@ -463,6 +467,23 @@ static void fixup_quirks(struct mtd_info
  		cfi->quirks |= CFI_QUIRK_DQ_TRUE_DATA;
  }
  
@@ -63,7 +63,7 @@ Reviewed-by: Patrice CHOTARD <patrice.chotard@foss.st.com>
  /* Used to fix CFI-Tables of chips without Extended Query Tables */
  static struct cfi_fixup cfi_nopri_fixup_table[] = {
  	{ CFI_MFR_SST, 0x234a, fixup_sst39vf }, /* SST39VF1602 */
-@@ -458,6 +479,10 @@ static struct cfi_fixup cfi_nopri_fixup_
+@@ -473,6 +494,10 @@ static struct cfi_fixup cfi_nopri_fixup_
  	{ CFI_MFR_SST, 0x235d, fixup_sst39vf_rev_b }, /* SST39VF3201B */
  	{ CFI_MFR_SST, 0x236c, fixup_sst39vf_rev_b }, /* SST39VF6402B */
  	{ CFI_MFR_SST, 0x236d, fixup_sst39vf_rev_b }, /* SST39VF6401B */

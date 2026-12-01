@@ -45,7 +45,7 @@ Reviewed-by: Christophe ROULLIER <christophe.roullier@foss.st.com>
  	return 0;
  }
  EXPORT_SYMBOL(phy_init_hw);
-@@ -2984,6 +2992,20 @@ void phy_support_eee(struct phy_device *
+@@ -2988,6 +2996,20 @@ void phy_support_eee(struct phy_device *
  			phydev->eee_disabled_modes);
  	phydev->eee_cfg.tx_lpi_enabled = true;
  	phydev->eee_cfg.eee_enabled = true;

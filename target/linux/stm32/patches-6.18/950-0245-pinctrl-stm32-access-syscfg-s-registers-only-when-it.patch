@@ -96,7 +96,7 @@ Change-Id: Ib61112cd8cbcf0c95a5aeeeb924fd70cb9bbed92
  }
  
  static const struct irq_domain_ops stm32_gpio_domain_ops = {
-@@ -1910,8 +1922,13 @@ int stm32_pctl_probe(struct platform_dev
+@@ -1914,8 +1926,13 @@ int stm32_pctl_probe(struct platform_dev
  
  	if (pctl->domain) {
  		ret = stm32_pctrl_dt_setup_irq(pdev, pctl);
@@ -111,7 +111,7 @@ Change-Id: Ib61112cd8cbcf0c95a5aeeeb924fd70cb9bbed92
  	}
  
  	pins = devm_kcalloc(&pdev->dev, pctl->npins, sizeof(*pins),
-@@ -2068,7 +2085,7 @@ static int __maybe_unused stm32_pinctrl_
+@@ -2072,7 +2089,7 @@ static int __maybe_unused stm32_pinctrl_
  			return ret;
  	}
  

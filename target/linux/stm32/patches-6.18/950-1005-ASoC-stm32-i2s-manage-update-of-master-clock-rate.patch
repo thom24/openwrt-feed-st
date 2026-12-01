@@ -104,7 +104,7 @@ Signed-off-by: Olivier Moysan <olivier.moysan@foss.st.com>
  	return ret;
  }
  
-@@ -1299,6 +1311,7 @@ static int stm32_i2s_probe(struct platfo
+@@ -1287,6 +1299,7 @@ static int stm32_i2s_probe(struct platfo
  	i2s->pdev = pdev;
  	i2s->ms_flg = I2S_MS_NOT_SET;
  	spin_lock_init(&i2s->lock_fd);

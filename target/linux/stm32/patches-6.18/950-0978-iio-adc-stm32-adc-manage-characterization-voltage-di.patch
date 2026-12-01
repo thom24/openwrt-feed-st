@@ -73,7 +73,7 @@ Change-Id: I3187308e84ff6defcb269407c9a98a59fd391b57
 +	.vref_charac = 3300,
  };
  
- static const unsigned int stm32_adc_min_ts_mp1[] = { 100, 100, 100, 4300, 9800 };
+ static const unsigned int stm32_adc_min_ts_mp1[] = { 100, 0, 0, 4300, 9800 };
 @@ -2763,6 +2767,7 @@ static const struct stm32_adc_cfg stm32m
  	.irq_clear = stm32h7_adc_irq_clear,
  	.ts_int_ch = stm32_adc_min_ts_mp1,
@@ -81,7 +81,7 @@ Change-Id: I3187308e84ff6defcb269407c9a98a59fd391b57
 +	.vref_charac = 3300,
  };
  
- static const unsigned int stm32_adc_min_ts_mp13[] = { 100, 0, 0, 4300, 9800 };
+ static const unsigned int stm32_adc_min_ts_mp13[] = { 1000, 1000, 1000, 4300, 9800 };
 @@ -2781,6 +2786,7 @@ static const struct stm32_adc_cfg stm32m
  	.irq_clear = stm32h7_adc_irq_clear,
  	.ts_int_ch = stm32_adc_min_ts_mp13,

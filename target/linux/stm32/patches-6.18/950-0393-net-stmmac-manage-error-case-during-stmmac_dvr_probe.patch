@@ -18,7 +18,7 @@ Reviewed-by: Gatien CHEVALLIER <gatien.chevallier@st.com>
 
 --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
 +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-@@ -7811,6 +7811,8 @@ error_phy_setup:
+@@ -7815,6 +7815,8 @@ error_phy_setup:
  error_pcs_setup:
  	stmmac_mdio_unregister(ndev);
  error_mdio_register:

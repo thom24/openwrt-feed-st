@@ -337,7 +337,7 @@ Signed-off-by: Antonio Borneo <antonio.borneo@foss.st.com>
  }
  
  static const struct pinconf_ops stm32_pconf_ops = {
-@@ -1441,6 +1678,7 @@ static int stm32_gpiolib_register_bank(s
+@@ -1445,6 +1682,7 @@ static int stm32_gpiolib_register_bank(s
  	bank->bank_nr = bank_nr;
  	bank->bank_ioport_nr = bank_ioport_nr;
  	bank->secure_control = pctl->match_data->secure_control;
@@ -345,7 +345,7 @@ Signed-off-by: Antonio Borneo <antonio.borneo@foss.st.com>
  	bank->rif_control = pctl->match_data->rif_control;
  	spin_lock_init(&bank->lock);
  
-@@ -1683,6 +1921,8 @@ int stm32_pctl_probe(struct platform_dev
+@@ -1687,6 +1925,8 @@ int stm32_pctl_probe(struct platform_dev
  	pctl->pctl_desc.confops = &stm32_pconf_ops;
  	pctl->pctl_desc.pctlops = &stm32_pctrl_ops;
  	pctl->pctl_desc.pmxops = &stm32_pmx_ops;
@@ -354,7 +354,7 @@ Signed-off-by: Antonio Borneo <antonio.borneo@foss.st.com>
  	pctl->dev = &pdev->dev;
  
  	pctl->pctl_dev = devm_pinctrl_register(&pdev->dev, &pctl->pctl_desc,
-@@ -1804,6 +2044,21 @@ static int __maybe_unused stm32_pinctrl_
+@@ -1808,6 +2048,21 @@ static int __maybe_unused stm32_pinctrl_
  	if (ret)
  		return ret;
  
