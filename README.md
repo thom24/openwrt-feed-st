@@ -16,7 +16,7 @@ And more boards are supported in the feed.
 You are using the `master` branch of the feed, which is based on the OpenWrt
 branch `master`.
 Actually the feed is based on OpenWrt
-master [d6a91d867b](https://github.com/openwrt/openwrt/commit/d6a91d867bb24c4fc99200743d186b39fde246ac).
+master `r38668-83fbea0d3a` (commit [83fbea0d3a](https://github.com/openwrt/openwrt/commit/83fbea0d3a05d2d5eed840e4a34a8e543e7a0e2e)).
 
 ## Supported devices
 
@@ -85,7 +85,7 @@ This feed is based on the `STPM32MP1/STM32MP2 BSP v7`.
 |TF-A|v2.14-stm32mp-r1|
 |U-Boot|2026.04-stm32mp-r1|
 |OPTEE|4.8.0-stm32mp-r1|
-|Linux|OpenWRT kernel v6.18.60 + v6.18-stm32mp-r1|
+|Linux|OpenWRT kernel v6.18.64 + v6.18-stm32mp-r1|
 
 For the kernel, the patches from the v6.18-stm32mp branch until the tag
 v6.18-stm32mp-r1 were added.
@@ -94,7 +94,11 @@ They are available in `target/linux/stm32/patches-6.18/`.
 Some patches were removed as they were applied in Linux, or they are already
 applied by OpenWrt:
 - 950-0015: ee0973264849 ("sched/fair: Revert 6d71a9c61604 ("sched/fair: Fix EEVDF entity placement bug causing scheduling lag")")
+- 950-0336: 24084cbb7ac1 ("mmc: core: sdio: fix S18A broken devices")
 - 950-0429: 43514da97f41 ("net: page_pool: Remove zone/policy GFP flags when allocating XArray entries")
+- 950-0641: 045b9786f279 ("spi: stm32: correct error handling for sram_rx_buf")
+- 950-0643: 4c916a3784cf ("spi: stm32: only allocate gen_pool buffer if needed")
+- 950-0852: b7e1484e42fc ("media: stm32: csi: correct remote pad retrieval")
 - 950-1280: ada4482c6330 ("usb: typec: ucsi: fix connector workqueue flush in ucsi_unregister")
 
 Some patches had to be modified to fix some conflicts:
@@ -108,6 +112,7 @@ Some patches had to be modified to fix some conflicts:
 - 950-0531: c38f8ddea4f2 ("hwspinlock: qcom: use new callback to initialize hwspinlock priv")
 - 950-0724: 03c3ac287447 ("hwrng: stm32 - add RNG support for STM32MP21")
 - 950-0978: 19dea5d542b8 ("iio: adc: stm32-adc: manage characterization voltage diversity")
+- 950-0979: 8f31cc02c1c3 ("iio: adc: stm32: add support for stm32mp25")
 - 950-1244: 58fe23b5e947 ("usb: dwc2: Add battery charging detection support for stm32mp21")
 - 950-1310: e0cbb7ea84e3 ("arm64: dts: st: switch typec to dual role on stm32mp257f-ev1")
 
