@@ -13,6 +13,11 @@ define Device/Demo
   DEVICE_PACKAGES += $(LUCI) $(TESTS)
 endef
 
+define Device/Demo-stm32mp1
+  $(call Device/Demo)
+  DEVICE_PACKAGES += kmod-stm32-thermal
+endef
+
 define Device/Demo-stm32mp2
   $(call Device/Demo)
   DEVICE_PACKAGES += kmod-nvmem-stm32-tamp \
@@ -32,13 +37,13 @@ endef
 
 define Device/stm32mp157f-dk2-demo
   $(call Device/stm32mp157f-dk2)
-  $(call Device/Demo)
+  $(call Device/Demo-stm32mp1)
   DEVICE_NAME := stm32mp157f-dk2
 endef
 
 define Device/stm32mp135f-dk-demo
   $(call Device/stm32mp135f-dk)
-  $(call Device/Demo)
+  $(call Device/Demo-stm32mp1)
   DEVICE_NAME := stm32mp135f-dk
 endef
 
