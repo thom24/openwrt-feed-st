@@ -99,6 +99,16 @@ endef
 $(eval $(call KernelPackage,i2c-rpmsg))
 
 
+define KernelPackage/sensors-mr75203
+  TITLE:=Moortec Semiconductor MR75203 PVT Controller
+  KCONFIG:=CONFIG_SENSORS_MR75203
+  FILES:=$(LINUX_DIR)/drivers/hwmon/mr75203.ko
+  AUTOLOAD:=$(call AutoProbe,mr75203)
+  $(call AddDepends/hwmon,@TARGET_stm32)
+endef
+
+$(eval $(call KernelPackage,sensors-mr75203))
+
 define KernelPackage/nvmem-stm32-romem
   SUBMENU:=$(OTHER_MENU)
   TITLE:=STM32 factory-programmed memory support
