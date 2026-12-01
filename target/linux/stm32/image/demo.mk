@@ -3,8 +3,12 @@
 # Copyright (C) 2024 Bootlin
 #
 
-LUCI := uhttpd luci luci-ssl luci-theme-footstrap \
-	luci-app-ledtrig-usbport
+LUCI := uhttpd \
+	luci \
+	luci-ssl \
+	luci-theme-footstrap \
+	luci-mod-dashboard \
+	luci-app-ledtrig-usbport \
 
 TESTS := stress-ng iperf3
 
