@@ -32,7 +32,8 @@ define Device/Demo-stm32mp2
 		     kmod-ucsi-stm32g0 \
 		     $(if $(filter-out stm32mp215f-dk,$(1)), kmod-usb3) \
 		     kmod-usb-gadget-ncm \
-		     usbgadget
+		     usbgadget \
+		     kmod-sensors-mr75203
 endef
 
 define Device/stm32mp157f-dk2-demo
