@@ -74,6 +74,7 @@ master [d6a91d867b](https://github.com/openwrt/openwrt/commit/d6a91d867bb24c4fc9
 |Remote processors|no|no|yes (demo profile)|yes (demo profile)|yes (demo profile)|yes (demo profile)|
 |USB Type-C|no|no|yes dual-role (demo profile)|yes dual-role (demo profile)|yes dual-role (demo profile)|yes dual-role (demo profile)|
 |PCIe|x|x|yes root complex (demo profile)|x|x|x|
+|HWMON|yes (demo profile)|yes (demo profile)|yes (demo profile)|yes (demo profile)|yes (demo profile)|yes (demo profile)|
 
 ## BSP
 
@@ -81,10 +82,34 @@ This feed is based on the `STPM32MP1/STM32MP2 BSP v7`.
 
 |Components|Version|
 |----------|-------|
-|TF-A||
-|U-Boot||
-|OPTEE||
-|Linux|OpenWRT kernel + |
+|TF-A|v2.14-stm32mp-r1|
+|U-Boot|2026.04-stm32mp-r1|
+|OPTEE|4.8.0-stm32mp-r1|
+|Linux|OpenWRT kernel v6.18.60 + v6.18-stm32mp-r1|
+
+For the kernel, the patches from the v6.18-stm32mp branch until the tag
+v6.18-stm32mp-r1 were added.
+They are available in `target/linux/stm32/patches-6.18/`.
+
+Some patches were removed as they were applied in Linux, or they are already
+applied by OpenWrt:
+- 950-0015: ee0973264849 ("sched/fair: Revert 6d71a9c61604 ("sched/fair: Fix EEVDF entity placement bug causing scheduling lag")")
+- 950-0429: 43514da97f41 ("net: page_pool: Remove zone/policy GFP flags when allocating XArray entries")
+- 950-1280: ada4482c6330 ("usb: typec: ucsi: fix connector workqueue flush in ucsi_unregister")
+
+Some patches had to be modified to fix some conflicts:
+- 950-0050: 65530b7c2be8 ("firmware: arm_scmi: defer RX handling to a kthread work item")
+- 950-0056: 9b41938b02b8 ("tee: optee: add irq chip")
+- 950-0059: d151c29a9054 ("tee: optee: PM_NOIRQ support for OP-TEE invocation")
+- 950-0262: ed1f701647db ("irqchip: stm32mp-exti: Set the GPIO interrupt mux")
+- 950-0383: 0461ce0fe4b6 ("net: stmmac: add properties to manage Tx/Rx QoS")
+- 950-0426: 653edc43ea5c ("net: phy: realtek: convert RTL8211F to .disable_autonomous_eee")
+- 950-0430: 64e428f8e563 ("net: stmmac: rebuild RX descriptors before restarting DMA on resume")
+- 950-0531: c38f8ddea4f2 ("hwspinlock: qcom: use new callback to initialize hwspinlock priv")
+- 950-0724: 03c3ac287447 ("hwrng: stm32 - add RNG support for STM32MP21")
+- 950-0978: 19dea5d542b8 ("iio: adc: stm32-adc: manage characterization voltage diversity")
+- 950-1244: 58fe23b5e947 ("usb: dwc2: Add battery charging detection support for stm32mp21")
+- 950-1310: e0cbb7ea84e3 ("arm64: dts: st: switch typec to dual role on stm32mp257f-ev1")
 
 ## Starter Package
 
