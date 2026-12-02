@@ -90,7 +90,10 @@ $(eval $(call KernelPackage,industrialio-backend))
 define KernelPackage/input-touchscreen-edt-ft5x06
   SUBMENU:=$(INPUT_MODULES_MENU)
   TITLE:=EDT FT5x06 and Focaltech FT6236 based touchscreens
-  DEPENDS:=+kmod-i2c-core +kmod-input-core +kmod-regmap-i2c
+  DEPENDS:=+kmod-i2c-core \
+	   +kmod-input-core \
+	   +kmod-regmap-i2c \
+	   +kmod-drm-mipi-dsi
   KCONFIG:= \
 	CONFIG_INPUT_TOUCHSCREEN=y \
 	CONFIG_TOUCHSCREEN_EDT_FT5X06
