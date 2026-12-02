@@ -110,7 +110,7 @@ jobs:
       - name: Github artifact images
         uses: actions/upload-artifact@v4
         with:
-          name: openwrt-stm32-${{ matrix.subtarget }}-factory-images
+          name: openwrt-stm32-${{ matrix.subtarget }}-images
           path: openwrt-stm32-${{ matrix.subtarget }}-*-images.tar.gz
           if-no-files-found: error
       - name: Github artifact SDK
