@@ -69,6 +69,10 @@ jobs:
         run: |
           find openwrt/bin/targets/stm32/${{ matrix.subtarget }} -maxdepth 1 -name openwrt-stm32-${{ matrix.subtarget }}-*-sysupgrade.img.gz -printf '%f\n' > openwrt/bin/targets/stm32/${{ matrix.subtarget }}/sysupgrade.list
           tar -cf - -C openwrt/bin/targets/stm32/${{ matrix.subtarget }} -T openwrt/bin/targets/stm32/${{ matrix.subtarget }}/sysupgrade.list | gzip -9 - > openwrt-stm32-${{ matrix.subtarget }}-sysupgrade-images.tar.gz
+      - name: Archive and compress USB images
+        run: |
+          find openwrt/bin/targets/stm32/${{ matrix.subtarget }} -maxdepth 1 \( -name "*-tf-a.stm32" -o -name "*-fip.bin" -o -name "*-fip-ddr.bin" \) -printf '%f\n' > openwrt/bin/targets/stm32/${{ matrix.subtarget }}/usb.list
+          tar -cf - -C openwrt/bin/targets/stm32/${{ matrix.subtarget }} -T openwrt/bin/targets/stm32/${{ matrix.subtarget }}/usb.list | gzip -9 - > openwrt-stm32-${{ matrix.subtarget }}-usb-images.tar.gz
       - name: Archive and compress repositories
         run: |
           tar -cf - -C openwrt/bin/targets/stm32/${{ matrix.subtarget }}/packages/ . | gzip -9 - > openwrt-stm32-${{ matrix.subtarget }}-target-repository.tar.gz
@@ -90,6 +94,7 @@ jobs:
         run: |
           venv/bin/b2 file upload bootlin-openwrt-st openwrt-stm32-${{ matrix.subtarget }}-factory-images.tar.gz ${{ env.REF }}/openwrt-stm32-${{ matrix.subtarget }}-factory-images.tar.gz
           venv/bin/b2 file upload bootlin-openwrt-st openwrt-stm32-${{ matrix.subtarget }}-sysupgrade-images.tar.gz ${{ env.REF }}/openwrt-stm32-${{ matrix.subtarget }}-sysupgrade-images.tar.gz
+          venv/bin/b2 file upload bootlin-openwrt-st openwrt-stm32-${{ matrix.subtarget }}-usb-images.tar.gz ${{ env.REF }}/openwrt-stm32-${{ matrix.subtarget }}-usb-images.tar.gz
       - name: Store SDK
         if: env.B2 == 'store'
         run: venv/bin/b2 file upload bootlin-openwrt-st openwrt/bin/targets/stm32/${{ matrix.subtarget }}/openwrt-sdk-stm32-${{ matrix.subtarget }}_*.Linux-x86_64.tar.zst ${{ env.REF }}/openwrt-sdk-stm32-${{ matrix.subtarget }}.Linux-x86_64.tar.zst
