@@ -75,6 +75,9 @@ define Device/stm32mp157f-dk2
   DEVICE_MODEL := STM32MP157F-DK2
   DEVICE_DTS := stm32mp157f-dk2
   SUPPORTED_DEVICES := st,stm32mp157f-dk2
+  ARTIFACTS := usb-tf-a.stm32 usb-fip.bin
+  ARTIFACT/usb-tf-a.stm32 := copy-file $(STAGING_DIR_IMAGE)/tf-a-stm32mp157f-dk2-usb.stm32
+  ARTIFACT/usb-fip.bin := copy-file $(STAGING_DIR_IMAGE)/fip-stm32mp157f-dk2-usb.bin
 endef
 
 define Device/stm32mp135f-dk
@@ -82,6 +85,9 @@ define Device/stm32mp135f-dk
   DEVICE_MODEL := STM32MP135F-DK
   DEVICE_DTS := stm32mp135f-dk
   SUPPORTED_DEVICES := st,stm32mp135f-dk
+  ARTIFACTS := usb-tf-a.stm32 usb-fip.bin
+  ARTIFACT/usb-tf-a.stm32 := copy-file $(STAGING_DIR_IMAGE)/tf-a-stm32mp135f-dk-usb.stm32
+  ARTIFACT/usb-fip.bin := copy-file $(STAGING_DIR_IMAGE)/fip-stm32mp135f-dk-usb.bin
 endef
 
 define Device/stm32mp257f-ev1
@@ -89,6 +95,10 @@ define Device/stm32mp257f-ev1
   DEVICE_MODEL := STM32MP257F-EV1
   DEVICE_DTS := stm32mp257f-ev1
   SUPPORTED_DEVICES := st,stm32mp257f-ev1
+  ARTIFACTS := usb-tf-a.stm32 usb-fip.bin usb-fip-ddr.bin
+  ARTIFACT/usb-tf-a.stm32 := copy-file $(STAGING_DIR_IMAGE)/tf-a-stm32mp257f-ev1-usb.stm32
+  ARTIFACT/usb-fip.bin := copy-file $(STAGING_DIR_IMAGE)/fip-stm32mp257f-ev1-usb.bin
+  ARTIFACT/usb-fip-ddr.bin := copy-file $(STAGING_DIR_IMAGE)/fip-ddr-stm32mp257f-ev1-usb.bin
 endef
 
 define Device/stm32mp257f-dk
@@ -97,6 +107,10 @@ define Device/stm32mp257f-dk
   DEVICE_DTS := stm32mp257f-dk
   SUPPORTED_DEVICES := st,stm32mp257f-dk
   DEVICE_PACKAGES += $(STM32MP2_WIFI)
+  ARTIFACTS := usb-tf-a.stm32 usb-fip.bin usb-fip-ddr.bin
+  ARTIFACT/usb-tf-a.stm32 := copy-file $(STAGING_DIR_IMAGE)/tf-a-stm32mp257f-dk-usb.stm32
+  ARTIFACT/usb-fip.bin := copy-file $(STAGING_DIR_IMAGE)/fip-stm32mp257f-dk-usb.bin
+  ARTIFACT/usb-fip-ddr.bin := copy-file $(STAGING_DIR_IMAGE)/fip-ddr-stm32mp257f-dk-usb.bin
 endef
 
 define Device/stm32mp235f-dk
@@ -105,6 +119,10 @@ define Device/stm32mp235f-dk
   DEVICE_DTS := stm32mp235f-dk
   SUPPORTED_DEVICES := st,stm32mp235f-dk
   DEVICE_PACKAGES += $(STM32MP2_WIFI)
+  ARTIFACTS := usb-tf-a.stm32 usb-fip.bin usb-fip-ddr.bin
+  ARTIFACT/usb-tf-a.stm32 := copy-file $(STAGING_DIR_IMAGE)/tf-a-stm32mp235f-dk-usb.stm32
+  ARTIFACT/usb-fip.bin := copy-file $(STAGING_DIR_IMAGE)/fip-stm32mp235f-dk-usb.bin
+  ARTIFACT/usb-fip-ddr.bin := copy-file $(STAGING_DIR_IMAGE)/fip-ddr-stm32mp235f-dk-usb.bin
 endef
 
 define Device/stm32mp215f-dk
@@ -112,6 +130,10 @@ define Device/stm32mp215f-dk
   DEVICE_MODEL := STM32MP215F-DK
   DEVICE_DTS := stm32mp215f-dk
   SUPPORTED_DEVICES := st,stm32mp215f-dk
+  ARTIFACTS := usb-tf-a.stm32 usb-fip.bin usb-fip-ddr.bin
+  ARTIFACT/usb-tf-a.stm32 := copy-file $(STAGING_DIR_IMAGE)/tf-a-stm32mp215f-dk-usb.stm32
+  ARTIFACT/usb-fip.bin := copy-file $(STAGING_DIR_IMAGE)/fip-stm32mp215f-dk-usb.bin
+  ARTIFACT/usb-fip-ddr.bin := copy-file $(STAGING_DIR_IMAGE)/fip-ddr-stm32mp215f-dk-usb.bin
 endef
 
 ifeq ($(SUBTARGET),stm32mp1)
