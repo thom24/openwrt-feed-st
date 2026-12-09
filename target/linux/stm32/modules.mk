@@ -76,6 +76,18 @@ endef
 $(eval $(call KernelPackage,mtd-hyperbus))
 
 
+define KernelPackage/iio-rescale
+  SUBMENU:=$(IIO_MENU)
+  TITLE:=IIO rescale
+  KCONFIG:=CONFIG_IIO_RESCALE
+  FILES:=$(LINUX_DIR)/drivers/iio/afe/iio-rescale.ko
+  AUTOLOAD:=$(call AutoLoad,55,iio-rescale)
+  $(call AddDepends/iio)
+endef
+
+$(eval $(call KernelPackage,iio-rescale))
+
+
 define KernelPackage/industrialio-backend
   TITLE:=IIO Backend support
   KCONFIG=CONFIG_IIO_BACKEND
@@ -682,7 +694,6 @@ define KernelPackage/typec
 	   CONFIG_TYPEC_STUSB160X=n \
 	   CONFIG_TYPEC_WUSB3801=n \
 	   CONFIG_TYPEC_MUX_FSA4480=n \
-	   CONFIG_TYPEC_MUX_GPIO_SBU=n \
 	   CONFIG_TYPEC_MUX_PI3USB30532=n \
 	   CONFIG_TYPEC_MUX_NB7VPQ904M=n \
 	   CONFIG_QCOM_PMIC_GLINK=n
@@ -691,6 +702,56 @@ define KernelPackage/typec
 endef
 
 $(eval $(call KernelPackage,typec))
+
+
+define KernelPackage/typec-mux-gpio-sbu
+  SUBMENU:=$(USB_MENU)
+  TITLE:=Generic GPIO based SBU mux for USB Type-C applications
+  DEPENDS:=@USB_SUPPORT +kmod-typec
+  KCONFIG:=CONFIG_TYPEC_MUX_GPIO_SBU
+  FILES:=$(LINUX_DIR)/drivers/usb/typec/mux/gpio-sbu-mux.ko
+  AUTOLOAD:=$(call AutoProbe,gpio-sbu-mux)
+endef
+
+$(eval $(call KernelPackage,typec-mux-gpio-sbu))
+
+
+define KernelPackage/typec-st-tcpp
+  SUBMENU:=$(USB_MENU)
+  TITLE:=STMicroelectronics TCCP USB-C Protection for UCPD DRP
+  DEPENDS:=@USB_SUPPORT +kmod-typec-tcpm +kmod-i2c-core
+  KCONFIG:=CONFIG_TYPEC_ST_TCPP
+  FILES:=$(LINUX_DIR)/drivers/usb/typec/tcpm/st_tcpp.ko
+  AUTOLOAD:=$(call AutoProbe,st_tcpp)
+endef
+
+$(eval $(call KernelPackage,typec-st-tcpp))
+
+
+define KernelPackage/typec-tcpm
+  SUBMENU:=$(USB_MENU)
+  TITLE:=USB Type-C Port Controller Manager
+  DEPENDS:=@USB_SUPPORT +kmod-usb-common +kmod-typec +kmod-usb-roles
+  KCONFIG:=CONFIG_TYPEC_TCPM \
+	   CONFIG_TYPEC_TCPCI=n \
+	   CONFIG_TYPEC_FUSB302=n
+  FILES:=$(LINUX_DIR)/drivers/usb/typec/tcpm/tcpm.ko
+  AUTOLOAD:=$(call AutoProbe,tcpm)
+endef
+
+$(eval $(call KernelPackage,typec-tcpm))
+
+
+define KernelPackage/typec-ucpd-stm32
+  SUBMENU:=$(USB_MENU)
+  TITLE:=USB-C UCPD Interface for STM32
+  DEPENDS:=@USB_SUPPORT +kmod-typec-tcpm +kmod-typec-st-tcpp
+  KCONFIG:=CONFIG_TYPEC_UCPD_STM32
+  FILES:=$(LINUX_DIR)/drivers/usb/typec/tcpm/stm32_ucpd.ko
+  AUTOLOAD:=$(call AutoProbe,stm32_ucpd)
+endef
+
+$(eval $(call KernelPackage,typec-ucpd-stm32))
 
 
 define KernelPackage/typec-ucsi
