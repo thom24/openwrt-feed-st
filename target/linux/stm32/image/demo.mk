@@ -31,9 +31,14 @@ define Device/Demo-stm32mp2
 		     kmod-rpmsg-irq \
 		     kmod-i2c-rpmsg \
 		     kmod-rpmsg-tty
+  # USB Typec
   DEVICE_PACKAGES += \
 		     kmod-ucsi-stm32g0 \
-		     $(if $(filter-out stm32mp215f-dk,$(1)), kmod-usb3) \
+		     $(if $(filter-out stm32mp215f-dk,$(1)), \
+			kmod-usb3 \
+			kmod-typec-ucpd-stm32 \
+			kmod-typec-mux-gpio-sbu) \
+		     kmod-nvmem-stm32-romem \
 		     kmod-usb-gadget-ncm \
 		     usbgadget
 endef
@@ -74,8 +79,11 @@ define Device/stm32mp215f-dk-demo
   $(call Device/stm32mp215f-dk)
   $(call Device/Demo-stm32mp2,stm32mp215f-dk)
   DEVICE_NAME := stm32mp215f-dk
+  # USB Typec
   DEVICE_PACKAGES += kmod-usb-dwc2 \
-		     kmod-adc-typec
+		     kmod-adc-typec \
+		     kmod-stm32-adc \
+		     kmod-iio-rescale
 endef
 
 ifeq ($(SUBTARGET),stm32mp1)
