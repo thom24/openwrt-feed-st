@@ -26,14 +26,13 @@ processor configurations.
 
 ## Firmware example
 
-The USBPD_DRP_UCSI firmware example for Cortex M33 is provided in demo images
-for `stm32mp2` subtarget. It emulates a stm32mp25-typec usb role switch to
-detect if the USB-C CN15 is plugged as a device or a host.
+The OpenAMP TTY Echo firmware example for Cortex M33 is provided in demo images
+for `stm32mp2` subtarget.
 
 ```bash
 uci set remoteproc.m33=rproc
 uci set remoteproc.m33.name='m33'
-uci set remoteproc.m33.firmware='stm32/stm32mp2/USBPD_DRP_UCSI_CM33_NonSecure.elf'
+uci set remoteproc.m33.firmware='stm32/stm32mp2/OpenAMP_TTY_echo_CM33_NonSecure.elf'
 uci set remoteproc.m33.disabled='0'
 uci commit
 
@@ -48,3 +47,7 @@ m33
 root@OpenWrt:~# cat /sys/class/remoteproc/remoteproc1/state
 running
 ```
+
+The LED3 (orange) toggles periodically while firmware is running. Two virtual
+UARTS channels should be created (`/dev/ttyRPMSG0` and `/dev/ttyRPMSG1`) and data
+written to them are echoed back.
