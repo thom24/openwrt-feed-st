@@ -237,6 +237,18 @@ endef
 $(eval $(call KernelPackage,rpmsg-ns))
 
 
+define KernelPackage/rpmsg-tty
+  SUBMENU:=$(OTHER_MENU)
+  TITLE:=RPMSG tty driver
+  DEPENDS:=@TARGET_stm32_stm32mp2 +kmod-rpmsg
+  KCONFIG:=CONFIG_RPMSG_TTY
+  FILES:=$(LINUX_DIR)/drivers/tty/rpmsg_tty.ko
+  AUTOLOAD:=$(call AutoProbe,rpmsg_tty)
+endef
+
+$(eval $(call KernelPackage,rpmsg-tty))
+
+
 define KernelPackage/scmi-hwmon
   TITLE:=ARM SCMI Sensors
   KCONFIG:=CONFIG_SENSORS_ARM_SCMI
