@@ -1,0 +1,25 @@
+From 9c3cf1aec93910b83edc1af2e9ad104300284501 Mon Sep 17 00:00:00 2001
+From: Thomas Richard <thomas.richard@bootlin.com>
+Date: Thu, 10 Dec 2026 11:12:22 +0100
+Subject: [PATCH] usb: typec: st_tcpp: add missing linux/gpio/consumer.h header
+ file
+
+The driver uses devm_gpiod_get() and gpiod_set_value_cansleep() but
+does not include linux/gpio/consumer.h directly. Include it explicitly
+to avoid implicit-declaration build errors.
+
+Signed-off-by: Thomas Richard <thomas.richard@bootlin.com>
+---
+ drivers/usb/typec/tcpm/st_tcpp.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+--- a/drivers/usb/typec/tcpm/st_tcpp.c
++++ b/drivers/usb/typec/tcpm/st_tcpp.c
+@@ -5,6 +5,7 @@
+  * Copyright (C) 2026 STMicroelectronics
+  */
+ 
++#include <linux/gpio/consumer.h>
+ #include <linux/i2c.h>
+ #include <linux/of_irq.h>
+ #include <linux/mutex.h>

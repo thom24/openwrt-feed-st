@@ -1,0 +1,25 @@
+From 0691075ca043182c8fff22c8556bed17ae47a947 Mon Sep 17 00:00:00 2001
+From: Thomas Richard <thomas.richard@bootlin.com>
+Date: Thu, 10 Dec 2026 11:17:39 +0100
+Subject: [PATCH] usb: typec: tcpm: stm32_ucpd: add missing
+ linux/gpio/consumer.h header file
+
+The driver uses devm_gpiod_get_optional() and gpiod_set_value_cansleep()
+but does not include linux/gpio/consumer.h directly. Include it explicitly
+to avoid implicit-declaration build errors.
+
+Signed-off-by: Thomas Richard <thomas.richard@bootlin.com>
+---
+ drivers/usb/typec/tcpm/stm32_ucpd.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+--- a/drivers/usb/typec/tcpm/stm32_ucpd.c
++++ b/drivers/usb/typec/tcpm/stm32_ucpd.c
+@@ -8,6 +8,7 @@
+ #include <linux/clk.h>
+ #include <linux/delay.h>
+ #include <linux/devm-helpers.h>
++#include <linux/gpio/consumer.h>
+ #include <linux/i2c.h>
+ #include <linux/log2.h>
+ #include <linux/nvmem-consumer.h>
