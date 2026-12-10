@@ -4,35 +4,6 @@ Only demo profiles of `stmp32mp2` subtarget have USB Type-C support.
 The controller is configured in dual-role mode. The mode (gadget or host) is
 automatically detected.
 
-The detection is done by the Cortex M33 processor which emulates a
-stm32mp25-typec usb role switch to detect if the USB-C CN15 is plugged as a
-device or a host.
-
-## Configuration
-
-To configure the Cortex M33 processor to act as a usb role switch, the
-USBPD_DRP_UCSI firmware shall be loaded. Skip this step for STM32MP215F-DK
-board.
-
-1. Create a uci-defaults script
-
-```bash
-root@OpenWrt:~# cat /etc/uci-defaults/90-usb-typec-rproc-config
-#!/bin/sh
-
-[ "$(uci -q get remoteproc.m33.name)" = "m33" ] && return 0
-
-uci batch << EOI
-set remoteproc.m33=rproc
-set remoteproc.m33.name='m33'
-set remoteproc.m33.firmware='stm32/stm32mp2/USBPD_DRP_UCSI_CM33_NonSecure.elf'
-set remoteproc.m33.disabled='0'
-commit
-EOI
-```
-
-2. Reboot the board.
-
 ## Host mode
 
 When a USB device is plugged, the controller automatically acts a host.
