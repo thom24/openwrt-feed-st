@@ -1,5 +1,24 @@
 # Release notes
 
+## openstlinux-6.18-openwrt-master-r38668-83fbea0d3a-mpu-v26.11.06
+
+Changes in this release:
+
+- Based on OpenWrt r38668-83fbea0d3a (master branch)
+
+- Based on the BSP components of ST's 7.0 BSP.
+
+- USB boot binaries (used for flashing) are now built by OpenWrt and are part of
+  the Starter Package.
+
+- The fsbla, fip and u-boot-env partitions have been resized.
+
+- The OpenAMP TTY echo firmware is now provided in the STM32MP2 demo images. The
+  UCSI firmware is no longer installed by default, but its package is still
+  available.
+
+- Demo images use the footstrap theme for LuCI.
+
 ##  openstlinux-6.6-openwrt-24.10.8-mpu-v26.02.18
 
 Changes in this release:
