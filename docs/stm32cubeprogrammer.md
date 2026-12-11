@@ -22,20 +22,22 @@ Follow these steps:
    - STM32MP2*: BOOT0, BOOT1, BOOT2 and BOOT3 to OPEN
 2. Plug a second USB-C cable on CN7 on the STM32MP157/135 or CN15 on the
    STM32MP257F-EV1.
-3. Copy images in a dedicated folder
+3. Copy USB boot images from bin/ directory (or from StarterPackage) into a
+   dedicated directory.
+
 ```bash
 # STM32MP1 based boards
 $ mkdir tmp
-$ cp flashing/tf-a-stm32mp157_usb.stm32 tmp/
-$ cp flashing/fip-stm32mp157_usb.bin tmp/
+$ cp bin/targets/stm32/stm32mp1/openwrt-stm32-stm32mp1-stm32mp157f-dk2-usb-tf-a.stm32 tmp/
+$ cp bin/targets/stm32/stm32mp1/openwrt-stm32-stm32mp1-stm32mp157f-dk2-usb-fip.bin tmp/
 $ cp bin/targets/stm32/stm32mp1/openwrt-stm32-stm32mp1-stm32mp157f-dk2-ext4-factory.img.gz tmp/
 ```
 ```bash
 # STM32MP2 based boards
 $ mkdir tmp
-$ cp flashing/tf-a-stm32mp257_dk_usb.stm32 tmp/
-$ cp flashing/fip-stm32mp257_dk_usb.bin tmp/
-$ cp flashing/fip-ddr-stm32mp257_dk_usb.bin tmp/
+$ cp bin/targets/stm32/stm32mp2/openwrt-stm32-stm32mp2-stm32mp257f-dk-usb-fip.bin tmp/
+$ cp bin/targets/stm32/stm32mp2/openwrt-stm32-stm32mp2-stm32mp257f-dk-usb-fip-ddr.bin tmp/
+$ cp bin/targets/stm32/stm32mp2/openwrt-stm32-stm32mp2-stm32mp257f-dk-usb-tf-a.stm32 tmp/
 $ cp bin/targets/stm32/stm32mp2/openwrt-stm32-stm32mp2-stm32mp257f-dk-ext4-factory.img.gz tmp/
 ```
 4. Decompress the factory image
@@ -46,16 +48,16 @@ $ gzip -d tmp/openwrt-stm32-stm32mp1-stm32mp157f-dk2-ext4-factory.img.gz
 ```bash
 # STM32MP1 based boards
 $ cat tmp/flash.tsv
--	0x01	fsbl-boot	Binary	none	0x0	tf-a-stm32mp157_usb.stm32
--	0x03	fip-boot	FIP	none	0x0	fip-stm32mp157_usb.bin
+-	0x01	fsbl-boot	Binary	none	0x0	openwrt-stm32-stm32mp1-stm32mp157f-dk2-usb-tf-a.stm32
+-	0x03	fip-boot	FIP	none	0x0	openwrt-stm32-stm32mp1-stm32mp157f-dk2-usb-fip.bin
 P	0x10	sdcard		RawImage	mmc0	0x0	openwrt-stm32-stm32mp1-stm32mp157f-dk2-ext4-factory.img
 ```
 ```bash
 # STM32MP2 based boards
 $ cat tmp/flash.tsv
--	0x01	fsbl-boot	Binary	none	0x0	tf-a-stm32mp257_dk_usb.stm32
--	0x02	fip-ddr		Binary		none	0x0 fip-ddr-stm32mp257_dk_usb.bin
--	0x03	fip-boot	Binary		none	0x0 fip-stm32mp257_dk_usb.bin
+-	0x01	fsbl-boot	Binary	none	0x0	openwrt-stm32-stm32mp2-stm32mp257f-dk-usb-tf-a.stm32
+-	0x02	fip-ddr		Binary		none	0x0	openwrt-stm32-stm32mp2-stm32mp257f-dk-usb-fip-ddr.bin
+-	0x03	fip-boot	Binary		none	0x0	openwrt-stm32-stm32mp2-stm32mp257f-dk-usb-fip.bin
 P	0x10	sdcard		RawImage	mmc0	0x0	openwrt-stm32-stm32mp2-stm32mp257f-dk-ext4-factory.img
 ```
 6. Run the command to start flashing
