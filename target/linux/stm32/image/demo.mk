@@ -44,41 +44,41 @@ define Device/Demo-stm32mp2
 endef
 
 define Device/stm32mp157f-dk2-demo
+  DEVICE_NAME := stm32mp157f-dk2
   $(call Device/stm32mp157f-dk2)
   $(call Device/Demo)
-  DEVICE_NAME := stm32mp157f-dk2
 endef
 
 define Device/stm32mp135f-dk-demo
+  DEVICE_NAME := stm32mp135f-dk
   $(call Device/stm32mp135f-dk)
   $(call Device/Demo)
-  DEVICE_NAME := stm32mp135f-dk
 endef
 
 define Device/stm32mp257f-ev1-demo
+  DEVICE_NAME := stm32mp257f-ev1
   $(call Device/stm32mp257f-ev1)
   $(call Device/Demo-stm32mp2,stm32mp257f-ev1)
-  DEVICE_NAME := stm32mp257f-ev1
   DEVICE_PACKAGES += kmod-pcie-stm32-host \
 		     pciutils
 endef
 
 define Device/stm32mp257f-dk-demo
+  DEVICE_NAME := stm32mp257f-dk
   $(call Device/stm32mp257f-dk)
   $(call Device/Demo-stm32mp2,stm32mp257f-dk)
-  DEVICE_NAME := stm32mp257f-dk
 endef
 
 define Device/stm32mp235f-dk-demo
+  DEVICE_NAME := stm32mp235f-dk
   $(call Device/stm32mp235f-dk)
   $(call Device/Demo-stm32mp2,stm32mp235f-dk)
-  DEVICE_NAME := stm32mp235f-dk
 endef
 
 define Device/stm32mp215f-dk-demo
+  DEVICE_NAME := stm32mp215f-dk
   $(call Device/stm32mp215f-dk)
   $(call Device/Demo-stm32mp2,stm32mp215f-dk)
-  DEVICE_NAME := stm32mp215f-dk
   # USB Typec
   DEVICE_PACKAGES += kmod-usb-dwc2 \
 		     kmod-adc-typec \

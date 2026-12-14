@@ -16,7 +16,7 @@ define Build/boot-img-ext4
 	$(SED) 's/@KERNEL@/$(KERNEL_IMG)/' $@.boot/extlinux/extlinux.conf
 	$(SED) 's/@DEVICE@/$(DEVICE_NAME)/' $@.boot/extlinux/extlinux.conf
 	$(SED) 's/@DTS@/$(DEVICE_DTS)/' $@.boot/extlinux/extlinux.conf
-	$(SED) 's/@ROOT@/PARTUUID=$(shell echo $(IMG_PART_DISKGUID) | sed 's/00$$/05/')/' $@.boot/extlinux/extlinux.conf
+	$(SED) 's/@ROOT@/PARTUUID=$(shell echo $(IMG_PART_DISKGUID) | sed 's/00$$/$(if $(1),$(1),05)/')/' $@.boot/extlinux/extlinux.conf
 	$(SED) 's/@BOOTARGS@/$(BOOTARGS)/' $@.boot/extlinux/extlinux.conf
 
 	make_ext4fs -J -L kernel -l $(CONFIG_TARGET_KERNEL_PARTSIZE)M \
@@ -31,12 +31,27 @@ define Build/sdcard-img
 	     $(ENV_SIZE) $(CONFIG_TARGET_KERNEL_PARTSIZE) $(CONFIG_TARGET_ROOTFS_PARTSIZE)
 endef
 
+define Build/emmc-img
+	EMMC=1 GUID=$(IMG_PART_DISKGUID) ./gen_stm32_sdcard_img.sh \
+	     $@ \
+	     $(STAGING_DIR_IMAGE)/fip-$(DEVICE_NAME)-emmc.bin $@.bootimg $(IMAGE_ROOTFS) \
+	     $(ENV_SIZE) $(CONFIG_TARGET_KERNEL_PARTSIZE) $(CONFIG_TARGET_ROOTFS_PARTSIZE)
+endef
+
+define Device/EmmcImage
+  IMAGES += emmc-factory.img.gz emmc-sysupgrade.img.gz
+  ARTIFACTS += emmc-tf-a.stm32
+  ARTIFACT/emmc-tf-a.stm32 := copy-file $(STAGING_DIR_IMAGE)/tf-a-$$(DEVICE_NAME)-emmc.stm32
+  IMAGE/emmc-factory.img.gz := boot-img-ext4 04 | emmc-img | libdeflate-gzip
+  IMAGE/emmc-sysupgrade.img.gz := boot-img-ext4 04 | emmc-img | libdeflate-gzip | append-metadata
+endef
+
 define Device/Default
   PROFILES := Default
   DEVICE_VENDOR := STMicroelectronics
-  IMAGES := factory.img.gz sysupgrade.img.gz
-  IMAGE/factory.img.gz := boot-img-ext4 | sdcard-img | libdeflate-gzip
-  IMAGE/sysupgrade.img.gz := boot-img-ext4 | sdcard-img | libdeflate-gzip | append-metadata
+  IMAGES := sdcard-factory.img.gz sdcard-sysupgrade.img.gz
+  IMAGE/sdcard-factory.img.gz := boot-img-ext4 05 | sdcard-img | libdeflate-gzip
+  IMAGE/sdcard-sysupgrade.img.gz := boot-img-ext4 05 | sdcard-img | libdeflate-gzip | append-metadata
   KERNEL := kernel-bin
   DEVICE_DTS_DIR:= $(DTS_DIR)/st
   ENV_SIZE := 0x4000
@@ -75,7 +90,7 @@ define Device/stm32mp157f-dk2
   DEVICE_MODEL := STM32MP157F-DK2
   DEVICE_DTS := stm32mp157f-dk2
   SUPPORTED_DEVICES := st,stm32mp157f-dk2
-  ARTIFACTS := usb-tf-a.stm32 usb-fip.bin
+  ARTIFACTS += usb-tf-a.stm32 usb-fip.bin
   ARTIFACT/usb-tf-a.stm32 := copy-file $(STAGING_DIR_IMAGE)/tf-a-stm32mp157f-dk2-usb.stm32
   ARTIFACT/usb-fip.bin := copy-file $(STAGING_DIR_IMAGE)/fip-stm32mp157f-dk2-usb.bin
 endef
@@ -85,17 +100,18 @@ define Device/stm32mp135f-dk
   DEVICE_MODEL := STM32MP135F-DK
   DEVICE_DTS := stm32mp135f-dk
   SUPPORTED_DEVICES := st,stm32mp135f-dk
-  ARTIFACTS := usb-tf-a.stm32 usb-fip.bin
+  ARTIFACTS += usb-tf-a.stm32 usb-fip.bin
   ARTIFACT/usb-tf-a.stm32 := copy-file $(STAGING_DIR_IMAGE)/tf-a-stm32mp135f-dk-usb.stm32
   ARTIFACT/usb-fip.bin := copy-file $(STAGING_DIR_IMAGE)/fip-stm32mp135f-dk-usb.bin
 endef
 
 define Device/stm32mp257f-ev1
   $(call Device/stm32mp2)
+  $(call Device/EmmcImage)
   DEVICE_MODEL := STM32MP257F-EV1
   DEVICE_DTS := stm32mp257f-ev1
   SUPPORTED_DEVICES := st,stm32mp257f-ev1
-  ARTIFACTS := usb-tf-a.stm32 usb-fip.bin usb-fip-ddr.bin
+  ARTIFACTS += usb-tf-a.stm32 usb-fip.bin usb-fip-ddr.bin
   ARTIFACT/usb-tf-a.stm32 := copy-file $(STAGING_DIR_IMAGE)/tf-a-stm32mp257f-ev1-usb.stm32
   ARTIFACT/usb-fip.bin := copy-file $(STAGING_DIR_IMAGE)/fip-stm32mp257f-ev1-usb.bin
   ARTIFACT/usb-fip-ddr.bin := copy-file $(STAGING_DIR_IMAGE)/fip-ddr-stm32mp257f-ev1-usb.bin
@@ -103,11 +119,12 @@ endef
 
 define Device/stm32mp257f-dk
   $(call Device/stm32mp2)
+  $(call Device/EmmcImage)
   DEVICE_MODEL := STM32MP257F-DK
   DEVICE_DTS := stm32mp257f-dk
   SUPPORTED_DEVICES := st,stm32mp257f-dk
   DEVICE_PACKAGES += $(STM32MP2_WIFI)
-  ARTIFACTS := usb-tf-a.stm32 usb-fip.bin usb-fip-ddr.bin
+  ARTIFACTS += usb-tf-a.stm32 usb-fip.bin usb-fip-ddr.bin
   ARTIFACT/usb-tf-a.stm32 := copy-file $(STAGING_DIR_IMAGE)/tf-a-stm32mp257f-dk-usb.stm32
   ARTIFACT/usb-fip.bin := copy-file $(STAGING_DIR_IMAGE)/fip-stm32mp257f-dk-usb.bin
   ARTIFACT/usb-fip-ddr.bin := copy-file $(STAGING_DIR_IMAGE)/fip-ddr-stm32mp257f-dk-usb.bin
@@ -115,11 +132,12 @@ endef
 
 define Device/stm32mp235f-dk
   $(call Device/stm32mp2)
+  $(call Device/EmmcImage)
   DEVICE_MODEL := STM32MP235F-DK
   DEVICE_DTS := stm32mp235f-dk
   SUPPORTED_DEVICES := st,stm32mp235f-dk
   DEVICE_PACKAGES += $(STM32MP2_WIFI)
-  ARTIFACTS := usb-tf-a.stm32 usb-fip.bin usb-fip-ddr.bin
+  ARTIFACTS += usb-tf-a.stm32 usb-fip.bin usb-fip-ddr.bin
   ARTIFACT/usb-tf-a.stm32 := copy-file $(STAGING_DIR_IMAGE)/tf-a-stm32mp235f-dk-usb.stm32
   ARTIFACT/usb-fip.bin := copy-file $(STAGING_DIR_IMAGE)/fip-stm32mp235f-dk-usb.bin
   ARTIFACT/usb-fip-ddr.bin := copy-file $(STAGING_DIR_IMAGE)/fip-ddr-stm32mp235f-dk-usb.bin
