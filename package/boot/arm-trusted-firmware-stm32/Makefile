@@ -77,6 +77,12 @@ define Trusted-Firmware-A/stm32mp257f-ev1
   TFA_BOOT:=sdmmc
 endef
 
+define Trusted-Firmware-A/stm32mp257f-ev1-emmc
+  $(call Trusted-Firmware-A/Default,stm32mp257f-ev1)
+  $(call Trusted-Firmware-A/stm32mp257f-ev1)
+  TFA_BOOT:=emmc
+endef
+
 define Trusted-Firmware-A/stm32mp257f-ev1-usb
   $(call Trusted-Firmware-A/Default,stm32mp257f-ev1)
   $(call Trusted-Firmware-A/stm32mp257f-ev1)
@@ -90,6 +96,12 @@ define Trusted-Firmware-A/stm32mp257f-dk
   TFA_BOOT:=sdmmc
 endef
 
+define Trusted-Firmware-A/stm32mp257f-dk-emmc
+  $(call Trusted-Firmware-A/Default,stm32mp257f-dk)
+  $(call Trusted-Firmware-A/stm32mp257f-dk)
+  TFA_BOOT:=emmc
+endef
+
 define Trusted-Firmware-A/stm32mp257f-dk-usb
   $(call Trusted-Firmware-A/Default,stm32mp257f-dk)
   $(call Trusted-Firmware-A/stm32mp257f-dk)
@@ -101,6 +113,12 @@ define Trusted-Firmware-A/stm32mp235f-dk
   NAME:=STM32MP235F-DK
   MAKE_ARGS += STM32MP_LPDDR4_TYPE=1
   TFA_BOOT:=sdmmc
+endef
+
+define Trusted-Firmware-A/stm32mp235f-dk-emmc
+  $(call Trusted-Firmware-A/Default,stm32mp235f-dk)
+  $(call Trusted-Firmware-A/stm32mp235f-dk)
+  TFA_BOOT:=emmc
 endef
 
 define Trusted-Firmware-A/stm32mp235f-dk-usb
@@ -128,10 +146,13 @@ TFA_TARGETS := \
 	       stm32mp135f-dk \
 	       stm32mp135f-dk-usb \
 	       stm32mp257f-ev1 \
+	       stm32mp257f-ev1-emmc \
 	       stm32mp257f-ev1-usb \
 	       stm32mp257f-dk \
+	       stm32mp257f-dk-emmc \
 	       stm32mp257f-dk-usb \
 	       stm32mp235f-dk \
+	       stm32mp235f-dk-emmc \
 	       stm32mp235f-dk-usb \
 	       stm32mp215f-dk \
 	       stm32mp215f-dk-usb
@@ -145,6 +166,7 @@ TFA_MAKE_FLAGS += \
 		DTB_FILE_NAME=$(DTB_FILE_NAME) \
 		$(if $(filter usb,$(TFA_BOOT)), STM32MP_USB_PROGRAMMER=1) \
 		$(if $(filter sdmmc,$(TFA_BOOT)), STM32MP_SDMMC=1) \
+		$(if $(filter emmc,$(TFA_BOOT)), STM32MP_EMMC=1) \
 		TARGET_BOARD="" \
 		$(MAKE_ARGS) \
 		all fip
